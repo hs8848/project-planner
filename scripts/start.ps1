@@ -1,11 +1,11 @@
 $ErrorActionPreference = 'Stop'
-$root = $PSScriptRoot
+$root = Split-Path -Parent $PSScriptRoot
 $python = Join-Path $root '.venv\Scripts\python.exe'
 $data = Join-Path $root 'data'
 $marker = Join-Path $data 'server.json'
 $url = 'http://127.0.0.1:8000'
 if (-not (Test-Path -LiteralPath $python)) { throw 'Create .venv and install requirements.txt first.' }
-if (Test-Path -LiteralPath $marker) { throw 'Run stop.ps1 to clear the existing server record first.' }
+if (Test-Path -LiteralPath $marker) { throw "Run '$PSScriptRoot\stop.ps1' to clear the existing server record first." }
 New-Item -ItemType Directory -Path $data -Force | Out-Null
 $process = Start-Process -FilePath $python -ArgumentList '-m uvicorn planner.app:create_app --factory --host 127.0.0.1 --port 8000' -WorkingDirectory $root -RedirectStandardOutput (Join-Path $data 'server.out.log') -RedirectStandardError (Join-Path $data 'server.err.log') -PassThru
 for ($attempt = 0; $attempt -lt 60; $attempt++) {

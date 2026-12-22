@@ -1,5 +1,6 @@
 $ErrorActionPreference = 'Stop'
-$marker = Join-Path $PSScriptRoot 'data\server.json'
+$root = Split-Path -Parent $PSScriptRoot
+$marker = Join-Path $root 'data\server.json'
 if (-not (Test-Path -LiteralPath $marker)) { Write-Output 'No Project Planning server is recorded.'; exit 0 }
 $record = Get-Content -LiteralPath $marker -Raw | ConvertFrom-Json
 if (-not $record.processId -or -not $record.started) { throw 'The Project Planning server record is invalid.' }

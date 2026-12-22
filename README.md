@@ -9,10 +9,10 @@ From the project folder, with Python 3.11+ installed:
 ```powershell
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\start.ps1
+.\scripts\start.ps1
 ```
 
-Open <http://127.0.0.1:8000>. Use `.\stop.ps1` to stop the recorded process. If your PowerShell execution policy blocks local scripts, follow your organization's policy for running them. Startup logs are under `data`.
+Open <http://127.0.0.1:8000>. Use `.\scripts\stop.ps1` to stop the recorded process. If your PowerShell execution policy blocks local scripts, follow your organization's policy for running them. Startup logs are under `data`.
 
 ## Plan a project
 
