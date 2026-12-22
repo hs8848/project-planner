@@ -1,6 +1,6 @@
 import { allocate, newProject, remove } from './model.js';
 import { api, request, workspace } from './workspace.js';
-import { option, projectView } from './views.js';
+import { formatDate, option, projectView } from './views.js';
 
 const $ = id => document.getElementById(id);
 const store = workspace();
@@ -55,7 +55,7 @@ function versions() {
   const choices = saved.find(item => item.id === active)?.versions ?? [];
   $('version').replaceChildren(...choices.map(value => {
     const m = value.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(\d{6})Z/);
-    return option(value, `${m[1]}-${m[2]}-${m[3]} ${m[4]}:${m[5]}:${m[6]}.${m[7]} UTC`);
+    return option(value, `${formatDate(`${m[1]}-${m[2]}-${m[3]}`)} ${m[4]}:${m[5]}:${m[6]}.${m[7]} UTC`);
   }));
   $('version').disabled = $('restore').disabled = !choices.length;
 }

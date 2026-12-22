@@ -2,6 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { allocate, featureKey, newProject, planningView, remove } from '../web/model.js';
 import { request, workspace } from '../web/workspace.js';
+import { formatDate } from '../web/views.js';
+
+test('display dates use a padded day, English month, and two-digit year', () => {
+  assert.equal(formatDate('2027-01-04'), '04-Jan-27');
+  assert.equal(formatDate('2027-12-31'), '31-Dec-27');
+});
 
 const sprints = ['S-001', 'S-002', 'S-003'].map(id => ({ id }));
 const feature = { stream: 'FX', id: '001', name: 'Portfolio', ba: 4, dev: 2, qa: 0, total: 6 };

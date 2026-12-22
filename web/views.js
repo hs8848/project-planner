@@ -1,5 +1,12 @@
 import { featureKey, labels, planningView, roles } from './model.js';
 
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export function formatDate(isoDate) {
+  const [year, month, day] = isoDate.split('-');
+  return `${day}-${months[Number(month) - 1]}-${year.slice(-2)}`;
+}
+
 export function element(tag, text, className) {
   const node = document.createElement(tag);
   if (text !== undefined && text !== null) node.textContent = text;
@@ -75,12 +82,14 @@ function planView(view, actions) {
   let dragging = null;
 
   for (const sprint of view.schedule) {
+    const start = formatDate(sprint.start);
+    const end = formatDate(sprint.end);
     const card = element('section', null, 'sprint');
     card.dataset.sprint = sprint.id;
-    card.append(element('h4', `${sprint.id} · ${sprint.start} to ${sprint.end}`));
+    card.append(element('h4', `${sprint.id} · ${start} to ${end}`));
     const [grid, body] = table(['Stream', 'Start', 'End', 'Feature ID', 'Feature', 'Task', ...roleHeaders, '']);
     for (const { item, feature, effort } of sprint.rows) {
-      row(body, [feature.stream, sprint.start, sprint.end, feature.id, feature.name, labels[item.role],
+      row(body, [feature.stream, start, end, feature.id, feature.name, labels[item.role],
         ...roles.map(role => item.role === role ? effort : '—'), button('Remove', () => actions.remove(item))]);
     }
     const foot = grid.createTFoot();
@@ -174,7 +183,7 @@ export function projectView(project, sprints, tab, actions) {
   if (capacity) {
     for (const sprint of view.schedule) {
       const { capacity: points } = sprint;
-      row(body, [sprint.id, sprint.start, sprint.end, ...roles.map(role => points?.[role]),
+      row(body, [sprint.id, formatDate(sprint.start), formatDate(sprint.end), ...roles.map(role => points?.[role]),
         points && Number(roles.reduce((sum, role) => sum + points[role], 0).toPrecision(15)),
         points ? (sprint.carried ? 'Carried forward' : 'Uploaded') : 'Unknown']);
     }

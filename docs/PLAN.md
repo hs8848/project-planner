@@ -1,4 +1,4 @@
-# Project Planning Application 
+# Project Planning Application with known Capacity & Demand
 
 ## Vision
 Produce a Project Planning Application giving the user the ability to drag and drop tasks into a sprint plan for one or more Projects
@@ -50,7 +50,7 @@ Produce a Project Planning Application giving the user the ability to drag and d
 - At the end of each Sprint line, show a line with the effort estimate total for items in the sprint for each of the BA, Dev, QA columns
 - Below the effort estimate total, show the Capacity total for the sprint
 - Below the Capacity total, show a row with Surplus/Deficit for the sprint, calculated as `Capacity - Estimate` for the sprint.
-- Highlight Deficits in Red and Surplus in Green. When Estimates exceed Capacity in a Sprint, its a Deficit. When Capacity exceeds Estimates, its a Surplus.
+- Highlight deficits with white text on a red background and surpluses with white text on a green background. When estimates exceed capacity in a sprint, it is a deficit. When capacity exceeds estimates, it is a surplus.
 - A `Save` button to save the current state of plan, capacity and estimates into a file (json format) for the project
 - A `Load Plan` button to upload a saved file and populate all tabs - Capacity, Estimates, Tasks section of Plan tab and the Plan.
 
