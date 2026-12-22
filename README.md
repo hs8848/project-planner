@@ -1,6 +1,6 @@
 # Project Planning
 
-Plan BA (Analysis), Dev (Build), and QA (Testing) work against the 2027 sprint calendar. The app is local-only; do not expose it on a shared network. It uses the demo login `user` / `password`.
+Plan BA (Analysis), Dev (Build), and QA (Testing) work against an annual sprint calendar. The app is local-only; do not expose it on a shared network. It uses the demo login.
 
 ## Start and stop on Windows
 
