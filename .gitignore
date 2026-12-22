@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.local
+/.venv/
+
+# Testing and Sample Data
+/test-results/
+/inputs/sample_inputs/*.csv
+/data/
+
+# Logs
+*.log
+
+# pytest cache directory
+__pycache__/
+.coverage
+.pytest_cache/
+

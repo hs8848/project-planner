@@ -1,0 +1,81 @@
+:root {
+  color-scheme: light;
+  --bg: #edf3f6;
+  --panel: #fff;
+  --ink: #132a36;
+  --muted: #455e69;
+  --border: #c5d5dd;
+  --accent: #08645a;
+  --focus: #147d72;
+  --on-accent: #fff;
+  --positive: #0c6745;
+  --negative: #a52436;
+  --shadow: 0 12px 30px #18303b12;
+  font: 15px/1.55 system-ui, sans-serif;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #101e25;
+  --panel: #172a34;
+  --ink: #e7f2f4;
+  --muted: #b5cbd3;
+  --border: #375362;
+  --accent: #92e1cf;
+  --focus: #92e1cf;
+  --on-accent: #112921;
+  --positive: #8cdbb8;
+  --negative: #ff9eaa;
+  --shadow: 0 12px 30px #0003;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+main, #status { max-width: 1600px; margin-inline: auto; padding-inline: clamp(14px, 3vw, 42px); }
+.masthead { background: #112a36; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 20px clamp(14px, 3vw, 42px); }
+.masthead button { background: #243f4b; color: #fff; border-color: #54717d; }
+h1, h2, h3, h4, p { margin: 0; }
+h1 { font-size: clamp(1.5rem, 3vw, 2.3rem); letter-spacing: -.045em; }
+h2 { font-size: 1.65rem; letter-spacing: -.03em; overflow-wrap: anywhere; }
+h3 { font-size: 1.1rem; }
+.eyebrow { font-size: .7rem; letter-spacing: .12em; font-weight: 750; color: var(--muted); }
+.masthead .eyebrow { color: #a8d7d1; }
+#status { min-height: 2.4rem; padding-block: .4rem; color: var(--muted); overflow-wrap: anywhere; }
+#status.error, .deficit { color: var(--negative); font-weight: 750; }
+.surplus { color: var(--positive); font-weight: 750; }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+.login { max-width: 400px; margin: 4vh auto; padding: 26px; display: grid; gap: 16px; }
+.login input { width: 100%; }
+.login p, .empty { color: var(--muted); }
+.empty { padding: 18px; }
+.actions, .project-bar, .editor-bar, .tabs { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.project-bar { padding: 12px; margin-bottom: 16px; }
+.editor-bar { justify-content: space-between; }
+.tabs { margin: 14px 0; }
+label { font-weight: 650; }
+button, input, select { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; max-width: 100%; }
+button { cursor: pointer; font-weight: 650; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.primary, .tabs [aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(265px, 1fr); gap: 12px; }
+.pane > h3, .import-panel { padding: 14px; }
+.scroll { overflow: auto; scrollbar-gutter: stable; max-height: max(330px, calc(100dvh - 340px)); }
+.sprint { padding: 10px 12px 16px; }
+.sprint h4 { position: sticky; left: 12px; width: max-content; color: var(--accent); }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .86rem; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--border); }
+th, tfoot { background: var(--bg); white-space: nowrap; }
+td:nth-child(n+7), .sprint td:nth-child(2), .sprint td:nth-child(3) { white-space: nowrap; }
+.drop { outline: 1px dashed var(--accent); outline-offset: -2px; color: var(--accent); min-width: 60px; }
+.task-scroll { padding: 0 10px 10px; }
+.feature { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; padding: 10px; cursor: grab; overflow-wrap: anywhere; }
+.feature .actions { gap: 5px; font-size: .8rem; }
+.points { color: var(--accent); margin: 5px 0; font-weight: 650; }
+.import-panel button { margin: 8px 0 12px; }
+#load-new { margin-top: 12px; }
+@media (max-width: 840px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .split > :last-child { grid-row: 1; }
+  .task-scroll { max-height: 235px; }
+}
